@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo lo que siento</title>
+    <!-- Importamos fuentes tiernas y elegantes de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Enlazamos nuestra hoja de estilos -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Barra superior con encabezado romántico -->
+    <header class="header-romantico">
+        <div class="corazones-flotantes">✨ 💖 ✨</div>
+        <h1>Todo lo que siento</h1>
+        <p class="subtitulo">Un pequeño recuerdo para cada día especial</p>
+    </header>
+
+    <!-- Contenedor principal donde JavaScript generará los 15 rectángulos (3x5) -->
+    <main class="contenedor-principal">
+        <div id="grid-cartas" class="grid-cartas">
+            <!-- Las tarjetas se inyectan dinámicamente desde script.js -->
+        </div>
+    </main>
+
+    <!-- Ventana emergente (Modal) que simula una carta al hacer clic -->
+    <div id="modal-carta" class="modal-fondo oculto">
+        <div class="papel-carta">
+            <button id="btn-cerrar" class="btn-cerrar" title="Cerrar carta">&times;</button>
+            <div class="sello-carta">💌</div>
+            <h2 id="carta-titulo">Título del día</h2>
+            <p id="carta-fecha" class="carta-fecha">Fecha</p>
+            <hr class="linea-divisoria">
+            <div id="carta-cuerpo" class="carta-cuerpo">
+                <!-- Aquí irá el texto personalizado -->
+            </div>
+            <div id="carta-multimedia" class="carta-multimedia">
+                <!-- Aquí irá la imagen o el video si corresponde -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón flotante opcional para que tú puedas probar todas las cartas antes de la fecha -->
+    <button id="modo-prueba" class="btn-prueba" title="Activar/Desactivar bloqueo de fechas para editar">
+        🔓 Modo Vista Previa: OFF
+    </button>
+
+    <!-- Enlazamos el archivo de lógica JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

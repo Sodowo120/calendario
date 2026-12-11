@@ -1,0 +1,294 @@
+/* Variables de colores tiernos y cálidos */
+:root {
+    --color-fondo: #fff6f0;
+    --color-barra: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    --color-tarjeta: #ffffff;
+    --color-tarjeta-bloqueada: #f3e5df;
+    --color-texto: #5c4343;
+    --color-acento: #e86f88;
+    --color-papel: #fffdf9;
+    --sombra-suave: 0 8px 20px rgba(232, 111, 136, 0.15);
+    --sombra-elevada: 0 15px 30px rgba(232, 111, 136, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    min-height: 100vh;
+    padding-bottom: 60px;
+    /* Patrón sutil de puntos cálidos en el fondo */
+    background-image: radial-gradient(#ffd6df 1.5px, transparent 1.5px);
+    background-size: 25px 25px;
+}
+
+/* --- BARRA SUPERIOR ROMÁNTICA --- */
+.header-romantico {
+    background: var(--color-barra);
+    padding: 35px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(255, 154, 158, 0.3);
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.header-romantico h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.8rem;
+    color: #ffffff;
+    /* Efecto de brillo romántico en el texto */
+    text-shadow: 0 2px 10px rgba(214, 51, 108, 0.4), 0 0 20px rgba(255, 255, 255, 0.6);
+    animation: latidoSuave 3s infinite ease-in-out;
+}
+
+.subtitulo {
+    color: #7a3b48;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-top: 5px;
+}
+
+.corazones-flotantes {
+    font-size: 1.4rem;
+    animation: flotar 2.5s infinite alternate ease-in-out;
+}
+
+/* --- CUADRÍCULA DE 3 COLUMNAS X 5 FILAS --- */
+.contenedor-principal {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.grid-cartas {
+    display: grid;
+    /* 3 columnas de igual tamaño */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* --- DISEÑO DE CADA RECTÁNGULO --- */
+.tarjeta {
+    background-color: var(--color-tarjeta);
+    border-radius: 22px; /* Esquinas bien redondeadas */
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: var(--sombra-suave);
+    border: 2px solid #ffe3e8;
+    cursor: pointer;
+    position: relative;
+    /* Transición suave para la animación de levantarse */
+    transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.35s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 160px;
+}
+
+/* Animación de levantarse un poco al pasar el cursor (solo si está desbloqueada) */
+.tarjeta.desbloqueada:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--sombra-elevada);
+    border-color: var(--color-acento);
+}
+
+.tarjeta .numero-dia {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: var(--color-acento);
+    font-weight: bold;
+}
+
+.tarjeta .etiqueta-fecha {
+    font-size: 0.9rem;
+    color: #9e7b7b;
+    margin-top: 5px;
+    font-weight: 600;
+}
+
+.tarjeta .icono-estado {
+    font-size: 1.5rem;
+    margin-top: 12px;
+}
+
+/* Estilo para las tarjetas que aún no llegan a su fecha */
+.tarjeta.bloqueada {
+    background-color: var(--color-tarjeta-bloqueada);
+    border-color: #e6d3cc;
+    cursor: not-allowed;
+    opacity: 0.85;
+}
+
+/* Animación de vibración suave si intentan abrir una antes de tiempo */
+.tarjeta.sacudir {
+    animation: sacudida 0.4s ease;
+}
+
+/* --- VENTANA EMERGENTE (SIMULACIÓN DE CARTA) --- */
+.modal-fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(92, 67, 67, 0.55);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.modal-fondo.oculto {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.papel-carta {
+    background-color: var(--color-papel);
+    /* Líneas sutiles simulando hoja de cuaderno/carta */
+    background-image: repeating-linear-gradient(transparent, transparent 29px, #f5e6e8 30px);
+    width: 100%;
+    max-width: 520px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 20px;
+    padding: 40px 35px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    border: 3px solid #ffd6df;
+    transform: scale(1);
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-fondo.oculto .papel-carta {
+    transform: scale(0.8);
+}
+
+.btn-cerrar {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: #ffe3e8;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    color: var(--color-acento);
+    cursor: pointer;
+    line-height: 1;
+    transition: background 0.2s;
+}
+
+.btn-cerrar:hover {
+    background: var(--color-acento);
+    color: white;
+}
+
+.sello-carta {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+.papel-carta h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.3rem;
+    color: var(--color-acento);
+    text-align: center;
+}
+
+.carta-fecha {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #a68282;
+    margin-bottom: 15px;
+}
+
+.linea-divisoria {
+    border: 0;
+    height: 1px;
+    background: #f2ccd4;
+    margin-bottom: 20px;
+}
+
+.carta-cuerpo {
+    font-size: 1.08rem;
+    line-height: 30px; /* Alineado con las líneas del papel */
+    color: #4a3535;
+    margin-bottom: 20px;
+    white-space: pre-line;
+}
+
+/* Estilos para imágenes y videos dentro de la carta */
+.carta-multimedia img,
+.carta-multimedia video {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border: 4px solid white;
+    margin-top: 10px;
+}
+
+/* Botón discreto de vista previa */
+.btn-prueba {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #ffd6df;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.8rem;
+    color: var(--color-texto);
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+/* --- ANIMACIONES --- */
+@keyframes latidoSuave {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+
+@keyframes flotar {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-6px); }
+}
+
+@keyframes sacudida {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+/* Adaptación para celulares */
+@media (max-width: 768px) {
+    .grid-cartas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .header-romantico h1 {
+        font-size: 2.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .grid-cartas {
+        grid-template-columns: 1fr;
+    }
+}
